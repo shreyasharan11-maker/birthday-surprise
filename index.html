@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',system-ui,-apple-system;
+}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#ffd6e8,#fff);
+  overflow:hidden;
+  color:#5a2a4a;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+  transition:opacity 1s ease,transform 1s ease;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.05);
+}
+h1{font-size:1.6rem}
+h2{font-size:1.3rem}
+p{font-size:1rem;line-height:1.6}
+
+button{
+  margin-top:20px;
+  padding:14px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:999px;
+  background:#ff8fc4;
+  color:#fff;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+button:active{
+  transform:scale(.95);
+}
+
+.countdown{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.box{
+  background:rgba(255,255,255,.75);
+  border-radius:16px;
+  padding:12px;
+  min-width:70px;
+}
+.box span{
+  display:block;
+  font-size:1.3rem;
+  font-weight:600;
+}
+
+.dark{
+  background:linear-gradient(180deg,#5b1b4d,#2b0d2a);
+  color:#fff;
+}
+
+#mute{
+  position:fixed;
+  top:12px;
+  right:12px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:none;
+  background:#fff;
+  color:#ff5fa2;
+  font-size:18px;
+  z-index:100;
+}
+
+.envelope{
+  width:160px;
+  height:110px;
+  background:#e63946;
+  border-radius:6px;
+  position:relative;
+  margin-top:20px;
+}
+.envelope::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  background:#ff6b6b;
+}
+.heart{
+  font-size:24px;
+  margin-top:10px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+.fadeOut{
+  animation:fade 2s forwards;
+}
+@keyframes fade{
+  to{opacity:0}
+}
+
+.memories img,
+.memories video{
+  width:90%;
+  max-width:320px;
+  border-radius:18px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<button id="mute">🔊</button>
+
+<audio id="music" loop preload="auto">
+  <source src="enchanted.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="screen" id="s1">
+  <h1>Countdown to Aastha’s special day</h1>
+  <p>You mean more to me than words can ever explain💗</p>
+
+  <div class="countdown">
+    <div class="box"><span id="d">0</span>Days</div>
+    <div class="box"><span id="h">0</span>Hours</div>
+    <div class="box"><span id="m">0</span>Min</div>
+    <div class="box"><span id="s">0</span>Sec</div>
+  </div>
+
+  <button id="go" disabled>Let’s Celebrate 🎉</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen hidden" id="s2">
+  <h1>Happy Birthday Dii 🎂💗</h1>
+  <h2>🎉 IT’S YOUR BIRTHDAY 🎉</h2>
+  <p>You mean more to me than words can ever explain💗</p>
+  <p>Ready for your surprise?? 🤗<br>Something magical is about to unfold ✨</p>
+  <button onclick="next(3)">Let’s Celebrate 🎉</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen hidden" id="s3">
+  <p>✨<br>It’s your special day yayayay 🎉</p>
+  <button onclick="next(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen hidden" id="s4">
+  <p>✨<br>Do you wanna see what I made</p>
+  <button onclick="next(5)">Yes 💗</button>
+  <button onclick="alert('Wrong answer 😤💗')">No 🙄</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="screen hidden" id="s5">
+  <p>✨<br>Have a look at it madam jii 💗</p>
+  <button onclick="next(6)">Next</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="screen hidden dark" id="s6">
+  <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+  <p>🎂</p>
+  <button onclick="next(7)">Fly the balloons 🎈</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="screen hidden" id="s7">
+  <p><strong>A message from my heart</strong></p>
+  <div class="envelope"></div>
+  <div class="heart">❤️ Click to open</div>
+  <button onclick="openMsg()">Open 💌</button>
+</div>
+
+<!-- PAGE 8 -->
+<div class="screen hidden" id="s8">
+<p>
+Happy Birthday MY dearest Dii🩷✨<br><br>
+I still can’t believe how life brought us back together and I’ll forever be grateful that I sent you that Instagram request🥺 Reuniting with you and growing this close again has been one of the most beautiful things to happen to me🫂<br><br>
+You’ve become my home, my safe place, my comfort person🫂You’re the one soul I trust blindly...knowing deep in my heart that you’ll always stand by me, protect me and take my stand no matter what...Having you in my life feels like a blessing I never knew I needed this much🧿You truly are the prettiest, sweetest, kindest and the most beautiful human to ever exist💗You deserve the entire world and so much more✨May God bless you endlessly, may you always stay happy, healthy and surrounded by love🙌🏻May all your dreams, hopes and wishes come true...and may life give you everything you’ve been dreaming of and more🙌🏻✨🧿<br><br>
+Happy Birthday once again, my amazing dii 💕<br>
+I love you sooo sooo much 🥹💖💌
+</p>
+</div>
+
+<!-- PAGE 9 -->
+<div class="screen hidden memories" id="s9">
+  <h1>Our memories together ✨</h1>
+  <img id="slide" src="memory1.jpg">
+</div>
+
+<script>
+const music=document.getElementById('music');
+
+// triple unlock for Android
+['click','touchstart','pointerdown'].forEach(evt=>{
+  document.body.addEventListener(evt,()=>{
+    music.play().catch(()=>{});
+  },{once:true});
+});
+
+document.getElementById('mute').onclick=()=>{
+  music.muted=!music.muted;
+  mute.innerText=music.muted?'🔇':'🔊';
+};
+
+function next(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+}
+
+function openMsg(){
+  next(8);
+  setTimeout(()=>{
+    document.getElementById('s8').classList.add('fadeOut');
+    setTimeout(()=>next(9),2000);
+  },35000);
+}
+
+// Countdown logic
+function updateCountdown(){
+  const now=new Date();
+  let year=now.getFullYear();
+  let target=new Date(year,0,30,0,0,0);
+  if(now>target) target=new Date(year+1,0,30,0,0,0);
+
+  const diff=target-now;
+  d.innerText=Math.floor(diff/86400000);
+  h.innerText=Math.floor(diff/3600000)%24;
+  m.innerText=Math.floor(diff/60000)%60;
+  s.innerText=Math.floor(diff/1000)%60;
+
+  if(diff<=0) go.disabled=false;
+}
+setInterval(updateCountdown,1000);
+go.onclick=()=>next(2);
+
+// Memories auto slideshow
+const slides=["memory1.jpg","memory2.jpg","memory3.mp4"];
+let i=0;
+setInterval(()=>{
+  const el=document.getElementById('slide');
+  i=(i+1)%slides.length;
+  if(slides[i].endsWith('.mp4')){
+    el.outerHTML=`<video id="slide" autoplay muted loop src="${slides[i]}"></video>`;
+  }else{
+    el.outerHTML=`<img id="slide" src="${slides[i]}">`;
+  }
+},4000);
+</script>
+
+</body>
+</html>
